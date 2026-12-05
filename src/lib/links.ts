@@ -1,14 +1,27 @@
-export const MAILTO_BUY =
-  "mailto:vitapetinmunomas@gmail.com?subject=" +
-  encodeURIComponent("Quiero comprar VitaPet Inmuno+") +
-  "&body=" +
-  encodeURIComponent(
-    "Hola, quiero comprar VitaPet Inmuno+ (60 g · $22.000 CLP).\n\n" +
-      "Presentación (frasco / doypack): ___\n" +
-      "Cantidad: ___\n" +
-      "Nombre: ___\n" +
-      "Ciudad: ___\n" +
-      "Teléfono: ___\n"
-  );
+export const CONTACT_EMAIL = "ziwapets@gmail.com";
 
-export const MAILTO_CONTACT = "mailto:vitapetinmunomas@gmail.com";
+function mailto(subject: string, body: string) {
+  return (
+    `mailto:${CONTACT_EMAIL}?subject=` +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body)
+  );
+}
+
+export const MAILTO_NOTIFY = mailto(
+  "Quiero ser avisado del lanzamiento de ZIWA PETS Inmuno",
+  "Hola, quiero que me avisen cuando ZIWA PETS Inmuno esté disponible.\n\nNombre: ___\nCiudad: ___\nMascota (perro / gato): ___\n"
+);
+
+export const MAILTO_BUSINESS = mailto(
+  "Contacto comercial ZIWA PETS",
+  "Hola, quiero conversar sobre una alianza comercial con ZIWA PETS.\n\nEmpresa: ___\nNombre: ___\nTeléfono: ___\n"
+);
+
+export const MAILTO_DISTRIBUTOR = mailto(
+  "Solicitud de información para distribuidores ZIWA PETS",
+  "Hola, quiero información para distribuir ZIWA PETS.\n\nEmpresa: ___\nZona: ___\nNombre: ___\nTeléfono: ___\n"
+);
+
+export const MAILTO_CONTACT = `mailto:${CONTACT_EMAIL}`;
