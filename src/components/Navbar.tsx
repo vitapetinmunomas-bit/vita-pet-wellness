@@ -1,90 +1,20 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
-import { Menu, X } from "lucide-react";
 import { LanguageToggle } from "./LanguageToggle";
 import { useI18n } from "@/lib/i18n";
-
+import { Button } from "@/components/ui/button";
 export function Navbar() {
-  const { t } = useI18n();
-  const [scrolled, setScrolled] = useState(false);
+  const { t, lang } = useI18n();
   const [open, setOpen] = useState(false);
-
-  const links = [
-    { href: "#inicio", label: t.nav.home },
-    { href: "#hongos", label: t.nav.mushrooms },
-    { href: "#proceso", label: t.nav.process },
-    { href: "#ciencia", label: t.nav.science },
-    { href: "#producto", label: t.nav.product },
-    { href: "#precio", label: t.nav.price },
-    { href: "#contacto", label: t.nav.contact },
-  ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-forest/90 backdrop-blur-md shadow-soft" : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-7xl mx-auto px-5 lg:px-10 h-16 flex items-center justify-between text-cream">
-        <a href="#inicio" aria-label="VitaPet">
-          <Logo />
-        </a>
-        <ul className="hidden lg:flex items-center gap-7 text-sm">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="text-cream/80 hover:text-gold transition-colors">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="hidden md:flex items-center gap-3">
-          <LanguageToggle variant="dark" />
-          <a
-            href="#precio"
-            className="inline-flex items-center rounded-full bg-gradient-leaf px-4 py-2 text-sm font-medium text-cream shadow-soft hover:opacity-95"
-          >
-            {t.nav.buy}
-          </a>
-        </div>
-        <button
-          className="md:hidden p-2 rounded-md hover:bg-cream/10"
-          aria-label="Menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </nav>
-      {open && (
-        <div className="md:hidden bg-forest/95 backdrop-blur-md border-t border-cream/10">
-          <ul className="px-5 py-4 space-y-3 text-cream">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-1">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-2 flex items-center justify-between gap-3">
-              <LanguageToggle variant="dark" />
-              <a
-                href="#precio"
-                onClick={() => setOpen(false)}
-                className="inline-flex justify-center rounded-full bg-gradient-leaf px-4 py-2 font-medium"
-              >
-                {t.nav.buyNow}
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
-    </header>
-  );
+  const links = [{ href: "#hongos", label: t.nav.ingredients }, { href: "#producto", label: t.nav.product }, { href: "#nosotros", label: t.nav.about }, { href: "#contacto", label: t.nav.contact }];
+  return <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <nav aria-label={lang === "es" ? "Navegación principal" : "Main navigation"} className="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-[1fr_auto_1fr] items-center h-24 gap-3">
+      <div className="hidden xl:flex gap-6 text-xs">{links.slice(0,2).map(l => <Button asChild variant="link" className="px-0 text-foreground" key={l.href}><a href={l.href}>{l.label}</a></Button>)}</div>
+      <div className="xl:hidden"><Button variant="ghost" size="icon" aria-expanded={open} aria-controls="mobile-navigation" aria-label={lang === "es" ? "Menú" : "Menu"} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</Button></div>
+      <a href="#inicio" aria-label="ZIWA PETS"><Logo/></a>
+      <div className="flex justify-end gap-4 items-center"><div className="hidden xl:flex gap-5 text-xs">{links.slice(2).map(l => <Button asChild variant="link" className="px-0 text-foreground" key={l.href}><a href={l.href}>{l.label}</a></Button>)}</div><div className="hidden sm:block"><LanguageToggle variant="light"/></div></div>
+    </nav>
+    {open && <div id="mobile-navigation" className="xl:hidden border-t border-border px-6 py-5 bg-background"><div className="grid gap-2">{links.map(l => <Button asChild variant="ghost" className="justify-start" key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></Button>)}</div><div className="mt-4 flex items-center justify-between gap-3"><LanguageToggle variant="light"/><Button asChild><a href="#contacto" onClick={() => setOpen(false)}>{t.nav.notify}<ArrowUpRight/></a></Button></div></div>}
+  </header>;
 }

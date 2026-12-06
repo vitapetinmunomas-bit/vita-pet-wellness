@@ -1,86 +1,20 @@
-import { Mail, Instagram } from "lucide-react";
+import { Mail, ArrowUpRight, Send } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
-
+import { CONTACT_EMAIL, MAILTO_CONTACT, MAILTO_NOTIFY, MAILTO_BUSINESS, MAILTO_DISTRIBUTOR, mailto } from "@/lib/links";
+import { Button } from "@/components/ui/button";
+const paths = [MAILTO_NOTIFY, MAILTO_BUSINESS, MAILTO_DISTRIBUTOR];
 export function Contact() {
-  const { t } = useI18n();
-  const [sent, setSent] = useState(false);
-  return (
-    <section id="contacto" className="py-28 bg-cream">
-      <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12">
-        <div className="reveal">
-          <p className="text-xs uppercase tracking-[0.22em] text-gold">{t.contact.eyebrow}</p>
-          <h2 className="font-display text-4xl sm:text-5xl mt-3 text-forest">
-            {t.contact.titleA}
-            <br /> <span className="italic">{t.contact.titleB}</span>
-          </h2>
-          <p className="mt-5 text-muted-foreground max-w-md">{t.contact.sub}</p>
-          <div className="mt-8 space-y-3">
-            <a
-              href="mailto:vitapetinmunomas@gmail.com"
-              className="inline-flex items-center gap-3 text-forest hover:text-primary transition"
-            >
-              <span className="w-10 h-10 rounded-full bg-gradient-leaf grid place-items-center text-cream">
-                <Mail className="w-5 h-5" />
-              </span>
-              vitapetinmunomas@gmail.com
-            </a>
-            <a
-              href="https://instagram.com/vitapetbio"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 text-forest hover:text-primary transition"
-            >
-              <span className="w-10 h-10 rounded-full bg-gradient-leaf grid place-items-center text-cream">
-                <Instagram className="w-5 h-5" />
-              </span>
-              @vitapetbio
-            </a>
-          </div>
-        </div>
-
-        <form
-          className="reveal rounded-2xl bg-background border border-gold/30 p-7 shadow-soft"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
-        >
-          <label className="block text-sm font-medium text-forest">
-            {t.contact.name}
-            <input
-              required
-              className="mt-1.5 w-full rounded-lg border border-border bg-cream px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-ring"
-              placeholder={t.contact.namePh}
-            />
-          </label>
-          <label className="block text-sm font-medium text-forest mt-4">
-            {t.contact.email}
-            <input
-              required
-              type="email"
-              className="mt-1.5 w-full rounded-lg border border-border bg-cream px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-ring"
-              placeholder={t.contact.emailPh}
-            />
-          </label>
-          <label className="block text-sm font-medium text-forest mt-4">
-            {t.contact.message}
-            <textarea
-              required
-              rows={4}
-              className="mt-1.5 w-full rounded-lg border border-border bg-cream px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-ring resize-none"
-              placeholder={t.contact.messagePh}
-            />
-          </label>
-          <button
-            type="submit"
-            className="mt-5 w-full rounded-full bg-gradient-leaf px-6 py-3 font-medium text-cream shadow-soft hover:scale-[1.01] transition"
-          >
-            {sent ? t.contact.sent : t.contact.send}
-          </button>
-          <p className="mt-2 text-xs text-muted-foreground text-center">{t.contact.reply}</p>
-        </form>
-      </div>
-    </section>
-  );
+  const { t, lang } = useI18n();
+  const [prepared, setPrepared] = useState(false);
+  return <section id="contacto" className="py-20 sm:py-24 bg-background"><div className="max-w-7xl mx-auto px-6"><p className="eyebrow">{t.contact.eyebrow}</p><h2 className="section-title">{t.contact.titleA}<br/><span className="italic">{t.contact.titleB}</span></h2><p className="text-muted-foreground mt-5">{t.contact.sub}</p>
+    <div className="grid md:grid-cols-3 gap-8 mt-10">{t.contact.paths.map((path,i) => <article key={path.t} className="border-t border-border pt-5"><h3 className="font-display text-3xl">{path.t}</h3><p className="text-sm text-muted-foreground mt-3 leading-relaxed">{path.d}</p><Button asChild variant="link" className="px-0 mt-3"><a href={paths[i]}>{path.cta}<ArrowUpRight/></a></Button></article>)}</div>
+    <div className="mt-14 grid md:grid-cols-2 gap-10 border-t border-border pt-10"><div><Button asChild variant="link" className="px-0 text-base"><a href={MAILTO_CONTACT}><Mail/>{CONTACT_EMAIL}</a></Button></div>
+    <form onSubmit={e => {e.preventDefault(); const data = new FormData(e.currentTarget); const name = String(data.get("name") ?? ""); const email = String(data.get("email") ?? ""); const message = String(data.get("message") ?? ""); window.location.href = mailto(lang === "es" ? "Contacto ZIWA PETS" : "ZIWA PETS enquiry", `${name}\n${email}\n\n${message}`); setPrepared(true);}} className="grid gap-5">
+      <label className="text-sm">{t.contact.name}<input name="name" autoComplete="name" required maxLength={100} placeholder={t.contact.namePh} className="contact-input"/></label>
+      <label className="text-sm">{t.contact.email}<input name="email" autoComplete="email" type="email" required maxLength={254} placeholder={t.contact.emailPh} className="contact-input"/></label>
+      <label className="text-sm">{t.contact.message}<textarea name="message" required maxLength={2000} rows={4} placeholder={t.contact.messagePh} className="contact-input resize-y"/></label>
+      <Button type="submit" className="min-h-11"><Send/>{t.contact.send}</Button><p role="status" className="text-xs text-muted-foreground leading-relaxed">{prepared ? (lang === "es" ? "Mensaje preparado. Completa el envío desde tu aplicación de correo; si no se abrió, escribe a ziwapets@gmail.com." : "Message prepared. Send it from your email app; if it did not open, email ziwapets@gmail.com.") : t.contact.reply}</p>
+    </form></div>
+  </div></section>;
 }

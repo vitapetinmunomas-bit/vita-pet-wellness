@@ -1,4 +1,5 @@
 import { useI18n, type Lang } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 import { Languages } from "lucide-react";
 
 export function LanguageToggle({ variant = "dark" }: { variant?: "dark" | "light" }) {
@@ -15,18 +16,18 @@ export function LanguageToggle({ variant = "dark" }: { variant?: "dark" | "light
     variant === "dark" ? "text-cream/70" : "text-forest/70";
 
   const btn = (l: Lang, label: string) => (
-    <button
+    <Button variant="ghost"
       key={l}
       type="button"
       aria-label={`${t.misc.langLabel}: ${label}`}
       aria-pressed={lang === l}
       onClick={() => setLang(l)}
-      className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
+      className={`h-7 px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
         lang === l ? activeCls : inactiveCls
       }`}
     >
       {label}
-    </button>
+    </Button>
   );
 
   return (

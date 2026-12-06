@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ziwapets.lovable.app/sitemap.xml

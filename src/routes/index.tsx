@@ -7,28 +7,34 @@ import { Mushrooms } from "@/components/sections/Mushrooms";
 import { Process } from "@/components/sections/Process";
 import { Benefits } from "@/components/sections/Benefits";
 import { Product } from "@/components/sections/Product";
-import { Tech } from "@/components/sections/Tech";
+import { AboutUs } from "@/components/sections/AboutUs";
+import share from "@/assets/ziwa/share_ziwapets.jpg.asset.json";
+import { PUBLIC_ORIGIN, product } from "@/lib/product";
 import { Pricing } from "@/components/sections/Pricing";
 import { Contact } from "@/components/sections/Contact";
 import { useReveal } from "@/hooks/use-reveal";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "VitaPet · Suplemento Inmunológico para Mascotas · Chile" },
-      {
-        name: "description",
-        content:
-          "VitaPet Inmuno+: hongos medicinales liofilizados para perros y gatos. 60 g · $22.000 CLP. Inmunidad que los acompaña siempre.",
-      },
-      { property: "og:title", content: "VitaPet · Inmunidad que los acompaña siempre" },
-      {
-        property: "og:description",
-        content:
-          "Suplemento inmunológico de hongos medicinales liofilizados para mascotas. Hecho en Chile.",
-      },
+      { title: "ZIWA PETS · Nutrición funcional para perros y gatos · Chile" },
+      { name: "description", content: "Conoce ZIWA PETS Inmuno: suplemento alimenticio para perros y gatos con 4 hongos funcionales, colágeno y astaxantina. Frasco 160 g. En preparación en Chile." },
+      { property: "og:title", content: "ZIWA PETS · Ciencia y naturaleza para su bienestar" },
+      { property: "og:description", content: "Nutrición funcional para mascotas en Chile. Conoce los ingredientes de ZIWA PETS Inmuno y solicita un aviso del lanzamiento." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: PUBLIC_ORIGIN + "/" },
+      { property: "og:image", content: PUBLIC_ORIGIN + share.url },
+      { name: "twitter:image", content: PUBLIC_ORIGIN + share.url },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: PUBLIC_ORIGIN + "/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@graph": [
+        { "@type": "Organization", "@id": PUBLIC_ORIGIN + "/#organization", name: "ZIWA PETS", legalName: "ZIWA PETS SpA", url: PUBLIC_ORIGIN, email: product.contactEmail },
+        { "@type": "Product", name: product.name, description: "Suplemento alimenticio de cuatro hongos funcionales, colágeno y astaxantina para perros y gatos. En preparación.", brand: { "@type": "Brand", name: "ZIWA PETS" }, weight: { "@type": "QuantitativeValue", value: product.netWeightGrams, unitCode: "GRM" } },
+      ],
+    }) }],
   }),
   component: Index,
 });
@@ -44,7 +50,7 @@ function Index() {
       <Process />
       <Benefits />
       <Product />
-      <Tech />
+      <AboutUs />
       <Pricing />
       <Contact />
       <Footer />

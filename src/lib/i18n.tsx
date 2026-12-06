@@ -73,7 +73,7 @@ export const translations = {
     wellbeing: {
       eyebrow: "Bienestar",
       title: "Vitalidad y conexión con quienes queremos",
-      sub: "Creemos en una vida activa y cercana junto a nuestras mascotas. ZIWA PETS nace para acompañar ese vínculo cada día.",
+      sub: "Creemos en una vida activa y cercana junto a nuestras mascotas. ZIWA PETS busca acompañar ese vínculo cada día.",
       imgAlt: "Golden retriever y gato atigrado descansando en el césped junto al frasco de ZIWA PETS",
       useTitle: "Un gesto simple",
       useText: "Polvo que se mezcla con la comida habitual de tu perro o gato. Las indicaciones de uso se informarán en la etiqueta al momento del lanzamiento.",
@@ -97,7 +97,7 @@ export const translations = {
     about: {
       eyebrow: "Quiénes somos",
       title: "Una marca chilena hecha por amantes de los animales",
-      text: "ZIWA PETS nace en Chile de la convicción de que la nutrición funcional puede contribuir al bienestar de perros y gatos. Unimos ingredientes seleccionados, investigación científica y un profundo cariño por los animales que comparten nuestra vida.",
+      text: "ZIWA PETS es una marca especializada en nutrición funcional para perros y gatos. Nuestro enfoque combina ingredientes seleccionados, investigación científica y bienestar animal, con una comunicación cercana y transparente.",
       imgAlt: "Equipo de ZIWA PETS sentado en el césped junto a un golden retriever, un gato atigrado y el frasco del producto",
     },
     launch: {
@@ -128,7 +128,7 @@ export const translations = {
     },
     footer: {
       tagline: "Nutrición funcional para perros y gatos. Ciencia y naturaleza, con transparencia.",
-      madeWith: "Hecho en Chile 🇨🇱",
+      madeWith: "Nutrición funcional · Chile",
       rights: "Todos los derechos reservados.",
     },
     misc: {
@@ -198,7 +198,7 @@ export const translations = {
     wellbeing: {
       eyebrow: "Wellbeing",
       title: "Vitality and connection with those we love",
-      sub: "We believe in an active, close life with our pets. ZIWA PETS was born to support that bond every day.",
+      sub: "We believe in an active, close life with our pets. ZIWA PETS aims to support that bond every day.",
       imgAlt: "Golden retriever and tabby cat resting on the grass next to the ZIWA PETS jar",
       useTitle: "One simple gesture",
       useText: "A powder that mixes into your dog's or cat's usual food. Directions for use will be on the label at launch.",
@@ -222,7 +222,7 @@ export const translations = {
     about: {
       eyebrow: "About us",
       title: "A Chilean brand made by animal lovers",
-      text: "ZIWA PETS was born in Chile from the belief that functional nutrition can contribute to the wellbeing of dogs and cats. We bring together selected ingredients, scientific research and a deep love for the animals who share our lives.",
+      text: "ZIWA PETS specialises in functional nutrition for dogs and cats. Our approach combines selected ingredients, scientific research and animal wellbeing, with clear and transparent communication.",
       imgAlt: "ZIWA PETS team sitting on the grass with a golden retriever, a tabby cat and the product jar",
     },
     launch: {
@@ -253,7 +253,7 @@ export const translations = {
     },
     footer: {
       tagline: "Functional nutrition for dogs and cats. Science and nature, with transparency.",
-      madeWith: "Made in Chile 🇨🇱",
+      madeWith: "Functional nutrition · Chile",
       rights: "All rights reserved.",
     },
     misc: {
@@ -282,8 +282,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
       if (stored === "es" || stored === "en") {
         setLangState(stored);
-      } else if (typeof navigator !== "undefined" && navigator.language?.startsWith("en")) {
-        setLangState("en");
+
       }
     } catch {
       /* ignore */

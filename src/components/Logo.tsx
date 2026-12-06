@@ -1,33 +1,4 @@
-import star from "@/assets/logo-nour-star.png";
-
-export function Logo({
-  className = "",
-  variant = "dark",
-}: {
-  className?: string;
-  variant?: "dark" | "light";
-}) {
-  return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <img
-        src={star}
-        alt="Nour"
-        width={705}
-        height={563}
-        className="w-8 h-8 object-contain"
-      />
-      <span className="leading-none">
-        <span
-          className={`block font-display text-xl font-bold tracking-[0.34em] ${
-            variant === "dark" ? "text-cream" : "text-forest"
-          }`}
-        >
-          NOUR
-        </span>
-        <span className="block font-alt text-[0.58rem] tracking-[0.32em] text-gold mt-1">
-          VITAPET
-        </span>
-      </span>
-    </div>
-  );
+import logo from "@/assets/ziwa/logo_ziwapets.png.asset.json";
+export function Logo({ className = "", variant = "light" }: { className?: string; variant?: "dark" | "light" }) {
+  return <img src={logo.url} width={600} height={246} alt="ZIWA PETS" className={`w-36 sm:w-44 h-auto object-contain ${variant === "dark" ? "brand-on-dark" : ""} ${className}`} />;
 }

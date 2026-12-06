@@ -1,66 +1,19 @@
-import heroImg from "@/assets/hero-vitapet.jpg";
-import { MAILTO_BUY } from "@/lib/links";
-import { ArrowRight, Sparkles } from "lucide-react";
+import hero from "@/assets/ziwa/hero_perro_gato_frasco.webp.asset.json";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-
+import { Button } from "@/components/ui/button";
 export function Hero() {
   const { t } = useI18n();
-  return (
-    <section
-      id="inicio"
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
-    >
-      <img
-        src={heroImg}
-        alt="VitaPet — pets in a Chilean native forest at dawn surrounded by medicinal mushrooms"
-        className="absolute inset-0 w-full h-full object-cover"
-        width={1920}
-        height={1080}
-        fetchPriority="high"
-      />
-      <div
-        className="absolute inset-0"
-        style={{ background: "var(--gradient-hero-overlay)" }}
-        aria-hidden
-      />
-      <div className="absolute inset-0 mycelium opacity-40 pointer-events-none" aria-hidden />
-      <div className="absolute inset-0 gold-particles opacity-70 pointer-events-none" aria-hidden />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-cream pt-24 pb-16">
-        <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-forest/40 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-gold">
-          <Sparkles className="w-3.5 h-3.5" /> {t.hero.eyebrow}
-        </span>
-        <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mt-6 leading-[1.05]">
-          {t.hero.titleA}
-          <br />
-          <span className="text-gold italic">{t.hero.titleB}</span>
-        </h1>
-        <p className="mt-6 text-base sm:text-lg text-cream/85 max-w-2xl mx-auto">
-          {t.hero.sub}
-          <br />
-          <span className="text-cream">{t.hero.formats}</span>
-        </p>
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={MAILTO_BUY}
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-leaf px-7 py-3.5 font-medium text-cream shadow-gold hover:scale-[1.02] transition"
-          >
-            {t.hero.ctaBuy}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
-            href="#beneficios"
-            className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-7 py-3.5 font-medium text-cream hover:bg-cream/10 transition"
-          >
-            {t.hero.ctaMore}
-          </a>
-        </div>
-      </div>
-      <div
-        className="absolute bottom-0 inset-x-0 h-32 pointer-events-none"
-        style={{ background: "linear-gradient(180deg, transparent, var(--background))" }}
-        aria-hidden
-      />
-    </section>
-  );
+  return <section id="inicio" className="ziwa-hero relative overflow-hidden">
+    <img src={hero.url} alt={t.hero.imgAlt} width={1536} height={1024} fetchPriority="high" className="hero-photo absolute inset-0 h-full w-full object-cover"/>
+    <div className="hero-wash absolute inset-0 pointer-events-none" aria-hidden/>
+    <div className="relative z-10 max-w-7xl mx-auto px-6 pt-9 sm:pt-12 text-center">
+      <p className="text-[10px] sm:text-xs uppercase text-foreground">{t.hero.eyebrow}</p>
+      <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl font-semibold mt-2 text-forest">ZIWA PETS</h1>
+      <p className="font-display text-2xl sm:text-3xl mt-1 text-foreground">{t.hero.titleA} <span className="italic">{t.hero.titleB}</span></p>
+      <p className="max-w-xl mx-auto mt-3 text-xs sm:text-sm text-foreground leading-relaxed">{t.hero.sub}</p>
+      <div className="mt-5 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4"><Button asChild className="h-auto min-h-11 py-3 whitespace-normal max-w-full"><a href="#contacto">{t.hero.ctaNotify}<ArrowUpRight/></a></Button><Button asChild variant="link" className="text-foreground"><a href="#hongos">{t.hero.ctaMore}<ArrowDown/></a></Button></div>
+    </div>
+    <p className="absolute bottom-5 left-6 z-10 bg-background/95 px-3 py-2 text-xs text-foreground border-l-2 border-primary">{t.hero.status}</p>
+  </section>;
 }

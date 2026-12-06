@@ -1,6 +1,8 @@
-export const CONTACT_EMAIL = "ziwapets@gmail.com";
+import { product } from "./product";
 
-function mailto(subject: string, body: string) {
+export const CONTACT_EMAIL = product.contactEmail;
+
+export function mailto(subject: string, body: string) {
   return (
     `mailto:${CONTACT_EMAIL}?subject=` +
     encodeURIComponent(subject) +
