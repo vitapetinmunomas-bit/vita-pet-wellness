@@ -195,3 +195,23 @@ section[id] { scroll-margin-top: 110px; }
  .hero-wash { background: linear-gradient(180deg, var(--background) 15%, color-mix(in oklab, var(--background) 98%, transparent) 40%, transparent 63%); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .gold-particles { animation: none; } }
+
+/* Recurring texture: same language, different composition per section */
+.has-texture { position: relative; overflow: hidden; }
+.has-texture > :not(.texture) { position: relative; z-index: 1; }
+.texture { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.texture > * { position: absolute; inset: 0; }
+.texture .mycelium { opacity: 0.45; }
+.texture .gold-particles { opacity: 0.6; }
+.texture-a .mycelium { mask-image: linear-gradient(90deg, #000, transparent 55%); }
+.texture-b .mycelium { transform: scaleX(-1); mask-image: radial-gradient(circle at 85% 20%, #000, transparent 60%); }
+.texture-b .gold-particles { animation-duration: 30s; animation-direction: reverse; }
+.texture-c .mycelium { transform: rotate(180deg); mask-image: linear-gradient(0deg, transparent, #000 60%); }
+.texture-c .gold-particles { animation-duration: 26s; background-position: 40px 0, 90px 30px, 10px 60px, 120px 20px; }
+.texture-d .mycelium { transform: scaleY(-1); mask-image: radial-gradient(ellipse at 10% 90%, #000, transparent 55%); }
+.texture-d .gold-particles { animation-duration: 34s; opacity: 0.45; }
+.texture-e .mycelium { transform: rotate(90deg) scale(1.6); mask-image: linear-gradient(270deg, #000, transparent 50%); }
+.texture-e .gold-particles { animation-duration: 28s; animation-direction: reverse; }
+.texture-f .mycelium { mask-image: radial-gradient(circle at 50% 100%, #000, transparent 65%); }
+.texture-dark .mycelium { opacity: 0.6; }
+.texture-dark .gold-particles { opacity: 0.85; }

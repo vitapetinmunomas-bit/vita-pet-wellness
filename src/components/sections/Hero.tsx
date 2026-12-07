@@ -1,12 +1,13 @@
+import { Texture } from "@/components/Texture";
 import hero from "@/assets/ziwa/hero_perro_gato_frasco.webp.asset.json";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 export function Hero() {
   const { t } = useI18n();
-  return <section id="inicio" className="ziwa-hero relative overflow-hidden">
+  return <section id="inicio" className="ziwa-hero has-texture">
     <img src={hero.url} alt={t.hero.imgAlt} width={1536} height={1024} fetchPriority="high" className="hero-photo absolute inset-0 h-full w-full object-cover"/>
-    <div className="hero-wash absolute inset-0 pointer-events-none" aria-hidden/>
+    <div className="hero-wash absolute inset-0 pointer-events-none" aria-hidden/><Texture variant="a"/>
     <div className="relative z-10 max-w-7xl mx-auto px-6 pt-9 sm:pt-12 text-center">
       <p className="text-[10px] sm:text-xs uppercase text-foreground">{t.hero.eyebrow}</p>
       <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl font-semibold mt-2 text-forest">ZIWA PETS</h1>
