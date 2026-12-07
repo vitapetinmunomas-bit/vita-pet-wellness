@@ -1,3 +1,4 @@
+import { product } from "@/lib/product";
 import { Texture } from "@/components/Texture";
 import { Mail, ArrowUpRight, Send } from "lucide-react";
 import { useState } from "react";
@@ -15,7 +16,7 @@ export function Contact() {
       <label className="text-sm">{t.contact.name}<input name="name" autoComplete="name" required maxLength={100} placeholder={t.contact.namePh} className="contact-input"/></label>
       <label className="text-sm">{t.contact.email}<input name="email" autoComplete="email" type="email" required maxLength={254} placeholder={t.contact.emailPh} className="contact-input"/></label>
       <label className="text-sm">{t.contact.message}<textarea name="message" required maxLength={2000} rows={4} placeholder={t.contact.messagePh} className="contact-input resize-y"/></label>
-      <Button type="submit" className="min-h-11"><Send/>{t.contact.send}</Button><p role="status" className="text-xs text-muted-foreground leading-relaxed">{prepared ? (lang === "es" ? "Mensaje preparado. Completa el envío desde tu aplicación de correo; si no se abrió, escribe a ziwapets@gmail.com." : "Message prepared. Send it from your email app; if it did not open, email ziwapets@gmail.com.") : t.contact.reply}</p>
+      <Button type="submit" className="min-h-11"><Send/>{t.contact.send}</Button><p role="status" className="text-xs text-muted-foreground leading-relaxed">{prepared ? (lang === "es" ? "Mensaje preparado. Completa el envío desde tu aplicación de correo; si no se abrió, escribe a ziwapets@gmail.com." : "Message prepared. Send it from your email app; if it did not open, email " + product.contactEmail + ".") : t.contact.reply}</p>
     </form></div>
   </div></section>;
 }
