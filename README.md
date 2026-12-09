@@ -1,12 +1,11 @@
-# VitaPet — Suplemento inmunológico para mascotas
+# ZIWA PETS — Nutrición funcional para perros y gatos
 
-Sitio web comercial de **VitaPet Inmuno+**, suplemento de seis hongos medicinales nativos de Chile (Cola de Pavo, Reishi, Shiitake, Melena de León, Maitake y Chaga). Disponible en dos presentaciones de **60 g** de polvo liofilizado al mismo precio: **frasco de vidrio** y **doypack resellable**.
+Sitio web de **ZIWA PETS Inmuno**: suplemento alimenticio de 4 hongos funcionales (Melena de León, Reishi, Shiitake, Cola de Pavo), colágeno y astaxantina. Frasco de **160 g**, en preparación en Chile.
 
 - **Stack**: React 19 + TanStack Start + Vite 7 + Tailwind CSS v4
-- **Idiomas**: Español (por defecto) e Inglés con toggle en el navbar / footer (persistido en `localStorage`)
-- **Tipografías**: Playfair Display + Montserrat
-- **Animaciones**: scroll reveal con IntersectionObserver
-- **Compra**: `mailto:` a `vitapetinmunomas@gmail.com` (Webpay y Mercado Pago próximamente)
+- **Idiomas**: Español (es-CL, por defecto) e Inglés
+- **Dominio canónico**: https://ziwapets.cl
+- **Contacto**: `mailto:` a `servicioalclienteziwapets@gmail.com`
 
 ## Desarrollo local
 
@@ -88,4 +87,4 @@ La UI ya está preparada para integrar **Webpay** y **Mercado Pago**. Cuando se 
 
 ## Licencia
 
-Propietario · VitaPet © 2025
+Propietario · ZIWA PETS SpA

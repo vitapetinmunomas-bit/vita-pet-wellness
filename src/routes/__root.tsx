@@ -75,13 +75,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ZIWA PETS · Nutrición funcional para mascotas" },
+      { title: "ZIWA PETS · Suplementos funcionales para perros y gatos en Chile" },
       {
         name: "description",
         content:
           "ZIWA PETS: suplementos nutricionales funcionales para perros y gatos.",
       },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "ZIWA PETS" },
+      { property: "og:locale", content: "es_CL" },
     ],
     links: [
       { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -102,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-CL">
       <head>
         <HeadContent />
       </head>

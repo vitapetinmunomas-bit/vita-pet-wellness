@@ -6,5 +6,5 @@ test("solo frasco por ahora", () => expect(product.formats).toEqual(["jar"]));
 test("en preparación no permite comprar", () => { expect(product.stage).toBe("preparation"); expect(product.canPurchase).toBe(false); expect(product.price).toBeNull(); });
 test("cuatro hongos más colágeno y astaxantina", () => expect(product.ingredients).toEqual(["Melena de León", "Reishi", "Shiitake", "Cola de Pavo", "Colágeno", "Astaxantina"]));
 test("todos los contactos van a servicioalclienteziwapets@gmail.com", () => { expect(CONTACT_EMAIL).toBe("servicioalclienteziwapets@gmail.com"); for (const href of [MAILTO_NOTIFY, MAILTO_BUSINESS, MAILTO_DISTRIBUTOR, MAILTO_CONTACT]) expect(new URL(href).pathname).toBe("servicioalclienteziwapets@gmail.com"); });
-test("el dominio nuevo no se activa sin autorización", () => expect(PUBLIC_ORIGIN).toBe("https://ziwapets.lovable.app"));
+test("dominio canónico oficial ziwapets.cl", () => expect(PUBLIC_ORIGIN).toBe("https://ziwapets.cl"));
 test("mensaje conserva datos y caracteres", () => { const url = new URL(mailto("Consulta & interés", "Ana\nana@example.com\n¿Lanzamiento?")); expect(url.searchParams.get("subject")).toBe("Consulta & interés"); expect(url.searchParams.get("body")).toBe("Ana\nana@example.com\n¿Lanzamiento?"); });

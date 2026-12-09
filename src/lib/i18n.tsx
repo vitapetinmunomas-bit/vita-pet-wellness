@@ -291,7 +291,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === "es" ? "es-CL" : "en";
     }
   }, [lang]);
 
