@@ -215,3 +215,6 @@ section[id] { scroll-margin-top: 110px; }
 .texture-f .mycelium { mask-image: radial-gradient(circle at 50% 100%, #000, transparent 65%); }
 .texture-dark .mycelium { opacity: 0.6; }
 .texture-dark .gold-particles { opacity: 0.85; }
+
+.silhouette-stage { position: relative; box-shadow: var(--shadow-gold); }
+.silhouette-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, oklch(0.72 0.09 82 / 0.28), transparent 60%), radial-gradient(ellipse at center, transparent 55%, oklch(0.18 0.005 60 / 0.75)); }

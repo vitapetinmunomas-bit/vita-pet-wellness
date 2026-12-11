@@ -75,11 +75,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ZIWA PETS · Suplementos funcionales para perros y gatos en Chile" },
+      { title: "ZIWA PETS | Nutrición funcional para perros y gatos en Chile" },
       {
         name: "description",
         content:
-          "ZIWA PETS: suplementos nutricionales funcionales para perros y gatos.",
+          "Descubre ZIWA PETS, una nueva propuesta de nutrición funcional y bienestar para perros y gatos. Próximamente en Chile.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "ZIWA PETS" },

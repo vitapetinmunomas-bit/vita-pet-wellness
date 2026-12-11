@@ -1,11 +1,9 @@
+// Public pre-launch facts only. Formula, product name and presentation are kept
+// privately in .lovable/private-launch/ until launch (see AGENTS.md).
 export const product = {
-  name: "ZIWA PETS Inmuno",
-  netWeightGrams: 160,
-  formats: ["jar"],
-  stage: "preparation",
+  stage: "prelaunch",
   canPurchase: false,
   price: null,
-  ingredients: ["Melena de León", "Reishi", "Shiitake", "Cola de Pavo", "Colágeno", "Astaxantina"],
   contactEmail: "servicioalclienteziwapets@gmail.com",
 } as const;
 export const PUBLIC_ORIGIN = "https://ziwapets.cl";

@@ -1,5 +1,5 @@
 import { Texture } from "@/components/Texture";
-import team from "@/assets/ziwa/equipo_mascotas.webp.asset.json";
+import team from "@/assets/ziwa/equipo_ziwapets.webp.asset.json";
 import { useI18n } from "@/lib/i18n";
 export function AboutUs() {
   const { t } = useI18n();

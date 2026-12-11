@@ -9,7 +9,7 @@ import { Benefits } from "@/components/sections/Benefits";
 import { Product } from "@/components/sections/Product";
 import { AboutUs } from "@/components/sections/AboutUs";
 import logo from "@/assets/ziwa/logo_ziwapets.png.asset.json";
-import share from "@/assets/ziwa/share_ziwapets.jpg.asset.json";
+import share from "@/assets/ziwa/compartir_ziwapets.jpg.asset.json";
 import { PUBLIC_ORIGIN, product } from "@/lib/product";
 import { Pricing } from "@/components/sections/Pricing";
 import { Contact } from "@/components/sections/Contact";
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "ZIWA PETS · Suplementos funcionales para perros y gatos en Chile" },
-      { name: "description", content: "ZIWA PETS Inmuno: suplemento alimenticio para perros y gatos con 4 hongos funcionales, colágeno y astaxantina. Frasco de 160 g, en preparación en Chile." },
-      { property: "og:title", content: "ZIWA PETS · Ciencia y naturaleza para su bienestar" },
-      { property: "og:description", content: "Nutrición funcional para mascotas en Chile. Conoce los ingredientes de ZIWA PETS Inmuno y solicita un aviso del lanzamiento." },
+      { title: "ZIWA PETS | Nutrición funcional para perros y gatos en Chile" },
+      { name: "description", content: "Descubre ZIWA PETS, una nueva propuesta de nutrición funcional y bienestar para perros y gatos. Próximamente en Chile." },
+      { property: "og:title", content: "ZIWA PETS | Nutrición funcional para perros y gatos en Chile" },
+      { property: "og:description", content: "Innovación en bienestar animal: una nueva propuesta de nutrición para mascotas está tomando forma. Próximamente en Chile." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PUBLIC_ORIGIN + "/" },
       { property: "og:image", content: PUBLIC_ORIGIN + share.url },
@@ -33,8 +33,7 @@ export const Route = createFileRoute("/")({
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": PUBLIC_ORIGIN + "/#organization", name: "ZIWA PETS", legalName: "ZIWA PETS SpA", url: PUBLIC_ORIGIN + "/", email: product.contactEmail, logo: PUBLIC_ORIGIN + logo.url },
-        { "@type": "WebSite", "@id": PUBLIC_ORIGIN + "/#website", name: "ZIWA PETS", url: PUBLIC_ORIGIN + "/", inLanguage: "es-CL", publisher: { "@id": PUBLIC_ORIGIN + "/#organization" } },
-        { "@type": "Product", name: product.name, description: "Suplemento alimenticio de cuatro hongos funcionales, colágeno y astaxantina para perros y gatos. En preparación.", brand: { "@type": "Brand", name: "ZIWA PETS" }, weight: { "@type": "QuantitativeValue", value: product.netWeightGrams, unitCode: "GRM" } },
+        { "@type": "WebSite", "@id": PUBLIC_ORIGIN + "/#website", name: "ZIWA PETS", url: PUBLIC_ORIGIN + "/", inLanguage: "es-CL", description: "Nutrición funcional animal y bienestar de perros y gatos. ZIWA PETS Chile, próximamente.", publisher: { "@id": PUBLIC_ORIGIN + "/#organization" } },
       ],
     }) }],
   }),
